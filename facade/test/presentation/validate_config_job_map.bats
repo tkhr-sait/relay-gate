@@ -765,6 +765,8 @@ has_control_byte() {
 }
 
 @test "validate-config_sh_--job-mapで検証中にHUPシグナルを受けた場合_一時ファイルを残さず終了コード6であること" {
+	# 起動時に無視されているシグナル(nohup やバックグラウンド起動)は bash が trap できず、このテストは成り立たない
+	[ "$(trap -p HUP)" != "trap -- '' SIGHUP" ] || skip "HUP is ignored in this environment"
 	# Arrange(tr の中から検証中のプロセス自身へ HUP を送る)
 	export TMPDIR="$BATS_TEST_TMPDIR/tmp"
 	mkdir "$TMPDIR"
@@ -788,6 +790,8 @@ has_control_byte() {
 }
 
 @test "validate-config_sh_--job-mapで検証中にINTシグナルを受けた場合_一時ファイルを残さず終了コード6であること" {
+	# 起動時に無視されているシグナル(nohup やバックグラウンド起動)は bash が trap できず、このテストは成り立たない
+	[ "$(trap -p INT)" != "trap -- '' SIGINT" ] || skip "INT is ignored in this environment"
 	# Arrange
 	export TMPDIR="$BATS_TEST_TMPDIR/tmp"
 	mkdir "$TMPDIR"
